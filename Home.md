@@ -10,7 +10,6 @@ This section contains step-by-step instructions on how to install Alexa Copilot,
 ## 1 - Installing FlightGear
 1. Follow the instructions on this [page](http://www.flightgear.org/download/main-program/) to download and install FlightGear simulator on your system
 2. Once installed, we are going to run FlightGear from the command line. For Mac, the installation path needs to be added to the path variable. This can be done in ~/.bash_profile file : 
-
-       export PATH=$PATH:/Applications/FlightGear.app/Contents/MacOS/
+           `export PATH=$PATH:/Applications/FlightGear.app/Contents/MacOS/
 
 
