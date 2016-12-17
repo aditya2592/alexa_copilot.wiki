@@ -8,4 +8,8 @@ Alexa Copilot is a voice controlled copilot for [FlightGear](http://flightgear.o
 # Setup Instructions
 This section contains step-by-step instructions on how to install Alexa Copilot, to test its features and also for development. The instructions for Mac OS X but all tools/libraries used are Linux compatible
 ## 1 - Installing FlightGear
-1. 
+1. Follow the instructions on this [page](http://www.flightgear.org/download/main-program/) to download and install FlightGear simulator on your system
+2. Once installed, we are going to run FlightGear from the command line. For Mac, the installation path needs to be added to the path variable. This can be done in ~/.bash_profile file : 
+    export PATH=$PATH:/Applications/FlightGear.app/Contents/MacOS/
+
+
