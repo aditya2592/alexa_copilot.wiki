@@ -25,3 +25,4 @@ This section contains step-by-step instructions on how to install Alexa Copilot,
 3. Leave the server running as long as you plan on using Alexa Copilot
 
 ## 3 - Installing Alexa Voice App
+1. In order to test Alexa without a Echo/Tap/Dot device, we are going to install a local version of Alexa app. Follow [this tutorial] (https://github.com/alexa/alexa-avs-sample-app/wiki/Linux) to setup the app on your PC
