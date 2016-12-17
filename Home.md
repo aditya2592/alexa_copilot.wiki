@@ -19,7 +19,7 @@ This section contains step-by-step instructions on how to install Alexa Copilot,
     * `fgfs --telnet=5401 --timeofday={noon} --airport=SSFF --runway=02`
     * The `--telnet=5401` starts a Telnet server listening on the port 5401. This is what we will be using to communicate with FlightGear
 
-# Installing HiveMQ
+## Installing HiveMQ
 1. We are going to setup a local MQTT server using **HiveMQ**. Signup to download a trial version of HiveMQ for the purpose of development from this [page](http://www.hivemq.com/try-out/) and download HiveMQ
 2. Once downloaded go to the `bin` directory and start the server by executing `./run.sh`
 3. Leave the server running as long as you plan on using Alexa Copilot
