@@ -9,7 +9,7 @@ Alexa Copilot is a voice controlled copilot for [FlightGear](http://flightgear.o
 This section contains step-by-step instructions on how to install Alexa Copilot, to test its features and set up the required things for development. The instructions for Mac OS X but all tools/libraries used are Linux compatible
 ## 1 - Installing FlightGear
 1. Follow the instructions on this [page](http://www.flightgear.org/download/main-program/) to download and install FlightGear simulator on your system
-2. Once installed, we are going to run FlightGear from the command line. For Mac, the installation path needs to be added to the path variable. This can be done in ~/.bash_profile file :
+2. Once installed, we are going to run FlightGear from the command line. For Mac, the installation path needs to be added to the `$PATH` variable. This can be done in `~/.bash_profile` file :
  
     ```
     export PATH=$PATH:/Applications/FlightGear.app/Contents/MacOS/
@@ -20,6 +20,6 @@ This section contains step-by-step instructions on how to install Alexa Copilot,
     * The `--telnet=5401` starts a Telnet server listening on the port 5401. This is what we will be using to communicate with FlightGear
 
 # Installing HiveMQ
-1. We are going to setup a local MQTT server using HiveMQ. Signup to download a trial version of HiveMQ for the purpose of development from this [page](http://www.hivemq.com/try-out/) and download HiveMQ
-2. Once downloaded go to the `bin` directory and execute : 
-    `./run.sh`
+1. We are going to setup a local MQTT server using **HiveMQ**. Signup to download a trial version of HiveMQ for the purpose of development from this [page](http://www.hivemq.com/try-out/) and download HiveMQ
+2. Once downloaded go to the `bin` directory and start the server by executing `./run.sh`
+3. Leave the server running as long as you plan on using Alexa Copilot
