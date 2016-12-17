@@ -16,7 +16,5 @@ This section contains step-by-step instructions on how to install Alexa Copilot,
     ```
 3. Now run FlightGear using below arguments. This code is also present in [runme_fg](https://github.com/aditya2592/alexa_copilot/blob/master/runme_fg) file : 
 
-    ```
-    * fgfs --telnet=5401 --timeofday={noon} --airport=SSFF --runway=02
-    ```
+    *`fgfs --telnet=5401 --timeofday={noon} --airport=SSFF --runway=02
     * The `--telnet=5401 starts a Telnet server listening on the port 5401. This is what we will be using to communicate with FlightGear
