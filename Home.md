@@ -6,8 +6,9 @@ Alexa Copilot is a voice controlled copilot for [FlightGear](http://flightgear.o
 * A [Telnet based Copilot](http://wiki.flightgear.org/Telnet_usage) that issues commands to FlightGear based on Alexa requests
 * A [HiveMQ](http://www.hivemq.com) based MQTT server for communication between flask-ask app and Telnet Copilot
 
-[[images/block_dia.png]]
-
+<center>
+<img style="width:80%" src="images/block_dia.png" />
+</center>
 
 # Setup Instructions
 This section contains step-by-step instructions on how to install Alexa Copilot, to test its features and set up the required things for development. The instructions for Mac OS X but all tools/libraries used are Linux compatible
