@@ -49,4 +49,5 @@ The skill we have developed is still under the Certification process and so can'
 
 ### 4b - Handling Alexa Requests
 In order to handle requests, we will be building [flask-ask](https://github.com/johnwheeler/flask-ask/) based app. For the purpose of testing we will be hosting it locally using [ngrok] (https://ngrok.com/) and then provide the URL to Amazon. A [video tutorial] (https://www.youtube.com/watch?v=cXL8FDUag-s) by the creator of flask-ask can be found here.
- 1. 
+ 1. Download and unzip ngrok. Start the server by executing `./ngrok http 5000`. This will open a screen similar to below : 
+ 
