@@ -20,7 +20,7 @@ This section contains step-by-step instructions on how to install Alexa Copilot,
     * `fgfs --telnet=5401 --timeofday={noon} --airport=SSFF --runway=02`
     * The `--telnet=5401` starts a Telnet server listening on the port 5401. This is what we will be using to communicate with FlightGear
 
- ![image](./images/fg.png)
+ [[./images/fg.png]]
 
 ## 2 - Installing MQTT
 1. We are going to setup a local MQTT server using **HiveMQ**. Signup to download a trial version of HiveMQ for the purpose of development from this [page](http://www.hivemq.com/try-out/) and download HiveMQ
@@ -56,11 +56,11 @@ In order to handle requests, we will be building [flask-ask](https://github.com/
 
  1. Download and unzip ngrok. Start the server by executing `./ngrok http 5000`. This will open a screen similar to below : 
 
- ![image](./images/ngrok_terminal.png) 
+ [[./images/ngrok_terminal.png]] 
  
  2. Copy the `https` URL and go to the **Configuration** section on the Alexa Skill Develop page on Amazon
  3. Under Endpoint, select HTTPS and paste the `ngrok` URL
  4. Go to the SSL section and select the second options below :
  
- ![[images/ssl_sel.png]]
+ [[images/ssl_sel.png]]
  
