@@ -139,7 +139,6 @@ In order to handle requests, we will be building [flask-ask](https://github.com/
 5. Start the **Telnet Copilot**
 6. Press the Listen button on the **javaClient** GUI and talk to Alexa as done in this demo video : 
 
-   <a href="https://www.youtube.com/watch?v=9nivi8Bec64&feature=youtu.be">
-   		<img src="https://img.youtube.com/vi/9nivi8Bec64/0.jpg" />
+   <a width="100%" href="https://www.youtube.com/watch?v=9nivi8Bec64&feature=youtu.be">
+       <img src="https://img.youtube.com/vi/9nivi8Bec64/0.jpg" />
    </a>
-<iframe width="560" height="315" src="https://www.youtube.com/embed/9nivi8Bec64" frameborder="0" allowfullscreen></iframe>
