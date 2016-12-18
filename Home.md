@@ -62,5 +62,5 @@ In order to handle requests, we will be building [flask-ask](https://github.com/
  3. Under Endpoint, select HTTPS and paste the `ngrok` URL
  4. Go to the SSL section and select the second options below :
  
- ![image](images/ssl_sel.png)
+ ![[images/ssl_sel.png]]
  
