@@ -19,10 +19,11 @@ This section contains step-by-step instructions on how to install Alexa Copilot,
     * `fgfs --telnet=5401 --timeofday={noon} --airport=SSFF --runway=02`
     * The `--telnet=5401` starts a Telnet server listening on the port 5401. This is what we will be using to communicate with FlightGear
 
-## 2 - Installing HiveMQ
+## 2 - Installing MQTT
 1. We are going to setup a local MQTT server using **HiveMQ**. Signup to download a trial version of HiveMQ for the purpose of development from this [page](http://www.hivemq.com/try-out/) and download HiveMQ
 2. Once downloaded go to the `bin` directory and start the server by executing `./run.sh`
 3. Leave the server running as long as you plan on using Alexa Copilot
+4. Install [Paho MQTT Python] (https://eclipse.org/paho/clients/python/) client which will allow use to communicate using MQTT protocol. Use `pip install paho-mqtt`.
 
 ## 3 - Installing Alexa Voice App
 1. In order to test Alexa without a Echo/Tap/Dot device, we are going to install a local version of Alexa app. Follow [this tutorial] (https://github.com/alexa/alexa-avs-sample-app/wiki/Linux) to setup the app on your PC
