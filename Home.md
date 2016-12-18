@@ -55,27 +55,36 @@ The skill we have developed is still under the Certification process and so can'
     * Under **Intent Schema**, copy and paste the contents of [intent_schema.json](https://github.com/aditya2592/alexa_copilot/blob/master/alexa_custom_skill/speech_assets/intent_schema.json) file. We have designed the schema by trying to map various control options in the simulator to Intents in Alexa. For e.g. `EngineIntent` will consist of actions related to engines. 
     * Under **Custom Slot Types**, copy and paste contents of [custom_slot_types.txt]. These slots contain various values that simulator controls can take. For e.g. `throttle` can be set to any value contained in `LIST_OF_THROTTLE_VALS`
     * Under **Utterances** copy the contents of [utterances.txt](https://github.com/aditya2592/alexa_copilot/blob/master/alexa_custom_skill/speech_assets/utterances.txt). Utterances are simply the things a pilot can say to Alexa Copilot in order to control various things on the aircraft. If the utterances are significantly different from each other then the Intent also has to be made different. Thus `AutoStartIntent` needs to be a separate intent and can't be included in `EngineIntent`
-    * Example - 
-    <pre>
-    {
-	      "intent": "EngineIntent", 
-	      "slots": [ 
-	        {
-	          "name": "THROTTLE",
-	          "type": "LIST_OF_THROTTLE_VALS"
-	        },
-	        {
-	          "name": "MIXTURE",
-	          "type": "LIST_OF_MIXTURE_VALS"
-	        },
-	        {
-	          "name": "PRIME",
-	          "type": "LIST_OF_PRIME_VALS"
-	        }
-	      ]
-    },
-    </pre>
+
  8. Save the Intent model.
+
+#### Intent Modeling Strategy 
+We try to map controls on the pilot's control panel to Intents. Example of `EngineIntent` is shown below. Here we have modeled 3 possible controllable options that pilot can use with the engine - `throttle, mixture and prime`. 
+<pre>
+{
+      "intent": "EngineIntent", 
+      "slots": [ 
+        {
+          "name": "THROTTLE",
+          "type": "LIST\_OF\_THROTTLE_VALS"
+        },
+        {
+          "name": "MIXTURE",
+          "type": "LIST\_OF\_MIXTURE\_VALS"
+        },
+        {
+          "name": "PRIME",
+          "type": "LIST\_OF\_PRIME\_VALS"
+        }
+      ]
+},
+</pre>
+Each control comes with a set of values which the pilot can specify while giving the command or utterance. Thus when the pilot gives the command to `throttle engine to ten percent`, the value `ten` will get captured by Alexa.
+<pre>
+EngineIntent throttle the engine to {THROTTLE} percent
+EngineIntent push the mixture to {MIXTURE} percent
+EngineIntent prime the engine {PRIME} times
+</pre>
 
 ### 4b - Handling Alexa Requests
 In order to handle requests, we will be building [flask-ask](https://github.com/johnwheeler/flask-ask/) based app. For the purpose of testing we will be hosting it locally using [ngrok](https://ngrok.com/) and then provide the URL to Amazon. A [video tutorial](https://www.youtube.com/watch?v=cXL8FDUag-s) by the creator of flask-ask can be found here.
@@ -96,7 +105,7 @@ In order to handle requests, we will be building [flask-ask](https://github.com/
   
 	* Receive requests coming from Alexa through the HTTP server and send back responses. You can test this by going to **Test** section on the Amazon Skill Developer page. Enter one of the utterances such as `throttle the engine to ten percent` and output will be like below :
 	  
-	  [[images/skill_test/png]] 
+	  [[images/skill_test.png]] 
 	  
 	  ```
 	 "request": {
