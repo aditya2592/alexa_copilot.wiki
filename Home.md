@@ -27,15 +27,15 @@ This section contains step-by-step instructions on how to install Alexa Copilot,
 
 ## 3 - Installing Alexa Voice App
 In order to test Alexa without a Echo/Tap/Dot device, we are going to install a local version of Alexa app. 
-1. Follow [this tutorial] (https://github.com/alexa/alexa-avs-sample-app/wiki/Linux) to setup the app on your PC.
-2. Once the installation and configuration is done, we need to run : 
-   * The Node.js based `{INSTALL_PATH}/samples/companionService` using `npm start`
-   * The `{INSTALL_PATH}/samples/javaClient` by `mvn exec:exec`. Before running this, you might need to add `<argument>-Djna.library.path=/Applications/VLC.app/Contents/MacOS/lib/</argument>` to `{INSTALL_PATH}/samples/javaclient/pom.xml`. This enables the app to find VLC libraries required for recording and playing back sound 
+ 1. Follow [this tutorial] (https://github.com/alexa/alexa-avs-sample-app/wiki/Linux) to setup the app on your PC.
+ 2. Once the installation and configuration is done, we need to run : 
+    * The Node.js based `{INSTALL_PATH}/samples/companionService` using `npm start`
+    * The `{INSTALL_PATH}/samples/javaClient` by `mvn exec:exec`. Before running this, you might need to add `<argument>-Djna.library.path=/Applications/VLC.app/Contents/MacOS/lib/</argument>` to `{INSTALL_PATH}/samples/javaclient/pom.xml`. This enables the app to find VLC libraries required for recording and playing back sound 
 
 ## 4 - Setting up the Custom Alexa Skill
 The skill we have developed is still under the Certification process and so can't be used directly. This section will tell you how to install our custom Alexa Skill on your Amazon account so that you can edit and test it. The Amazon Webpage gives more information about [Custom Kills](https://developer.amazon.com/public/solutions/alexa/alexa-skills-kit/overviews/understanding-custom-skills).
-1. Go to the [Alexa Section](https://developer.amazon.com/edw/home.html#/) in the developer portal.
-2. From the developer portal console page, click Apps & Services, then Alexa.
-3. In the Alexa Skills Kit box, click Get Started. This displays a list of your existing Alexa skills.
-4. Click the Add a New Skill button.
-5. Select the Language you want to add from the drop-down list. You can add additional languages after completing the initial configuration. For the Skill Type, select Custom Interaction Model.
+ 1. Go to the [Alexa Section](https://developer.amazon.com/edw/home.html#/) in the developer portal.
+ 2. From the developer portal console page, click Apps & Services, then Alexa.
+ 3. In the Alexa Skills Kit box, click Get Started. This displays a list of your existing Alexa skills.
+ 4. Click the Add a New Skill button.
+ 5. Select the Language you want to add from the drop-down list. You can add additional languages after completing the initial configuration. For the Skill Type, select Custom Interaction Model.
