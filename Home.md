@@ -1,5 +1,6 @@
 # Alexa Copilot
 Alexa Copilot is a voice controlled copilot for [FlightGear](http://flightgear.org) flight simulator. The aim is to fully automate the tasks typically performed by copilot and reduce pilot's workload so that he/she can focus on flying. It is constructed by combining : 
+
 * A [custom Alexa Skill Set](https://developer.amazon.com/public/solutions/alexa/alexa-skills-kit/overviews/understanding-custom-skills) to handle voice commands and map them to intents
 * A [flask-ask](https://github.com/johnwheeler/flask-ask/) based to app to handle Alexa requests
 * A [Telnet based Copilot](http://wiki.flightgear.org/Telnet_usage) that issues commands to FlightGear based on Alexa requests
@@ -19,15 +20,18 @@ This section contains step-by-step instructions on how to install Alexa Copilot,
     * `fgfs --telnet=5401 --timeofday={noon} --airport=SSFF --runway=02`
     * The `--telnet=5401` starts a Telnet server listening on the port 5401. This is what we will be using to communicate with FlightGear
 
+ ![image](./images/fg.png)
+
 ## 2 - Installing MQTT
 1. We are going to setup a local MQTT server using **HiveMQ**. Signup to download a trial version of HiveMQ for the purpose of development from this [page](http://www.hivemq.com/try-out/) and download HiveMQ
 2. Once downloaded go to the `bin` directory and start the server by executing `./run.sh`
 3. Leave the server running as long as you plan on using Alexa Copilot
-4. Install [Paho MQTT Python] (https://eclipse.org/paho/clients/python/) client which will allow use to communicate using MQTT protocol. Use `pip install paho-mqtt`.
+4. Install [Paho MQTT Python](https://eclipse.org/paho/clients/python/) client which will allow use to communicate using MQTT protocol. Use `pip install paho-mqtt`.
 
 ## 3 - Installing Alexa Voice App
-In order to test Alexa without a Echo/Tap/Dot device, we are going to install a local version of Alexa app. 
- 1. Follow [this tutorial] (https://github.com/alexa/alexa-avs-sample-app/wiki/Linux) to setup the app on your PC.
+In order to test Alexa without a Echo/Tap/Dot device, we are going to install a local version of Alexa app.
+ 
+ 1. Follow [this tutorial](https://github.com/alexa/alexa-avs-sample-app/wiki/Linux) to setup the app on your PC.
  2. Once the installation and configuration is done, we need to run : 
     * The Node.js based `{INSTALL_PATH}/samples/companionService` using `npm start`
     * The `{INSTALL_PATH}/samples/javaClient` by `mvn exec:exec`. Before running this, you might need to add `<argument>-Djna.library.path=/Applications/VLC.app/Contents/MacOS/lib/</argument>` to `{INSTALL_PATH}/samples/javaclient/pom.xml`. This enables the app to find VLC libraries required for recording and playing back sound 
@@ -42,12 +46,21 @@ The skill we have developed is still under the Certification process and so can'
  5. Select the Language you want to add from the drop-down list. You can add additional languages after completing the initial configuration. For the Skill Type, select Custom Interaction Model.
  6. Enter the Name and Invocation Name.
  7. In the **Interaction model** : 
-    * Under **Intent Schema**, copy and paste the contents of [intent_schema.json] (https://github.com/aditya2592/alexa_copilot/blob/master/alexa_custom_skill/speech_assets/intent_schema.json) file. We have designed the schema by trying to map various control options in the simulator to Intents in Alexa. For e.g. `EngineIntent` will consist of actions related to engines. 
+    * Under **Intent Schema**, copy and paste the contents of [intent_schema.json](https://github.com/aditya2592/alexa_copilot/blob/master/alexa_custom_skill/speech_assets/intent_schema.json) file. We have designed the schema by trying to map various control options in the simulator to Intents in Alexa. For e.g. `EngineIntent` will consist of actions related to engines. 
     * Under **Custom Slot Types**, copy and paste contents of [custom_slot_types.txt]. These slots contain various values that simulator controls can take. For e.g. `throttle` can be set to any value contained in `LIST_OF_THROTTLE_VALS`
-    * Under **Utterances** copy the contents of [utterances.txt] (https://github.com/aditya2592/alexa_copilot/blob/master/alexa_custom_skill/speech_assets/utterances.txt). Utterances are simply the things a pilot can say to Alexa Copilot in order to control various things on the aircraft. If the utterances are significantly different from each other then the Intent also has to be made different. Thus `AutoStartIntent` needs to be a separate intent and can't be included in `EngineIntent`
+    * Under **Utterances** copy the contents of [utterances.txt](https://github.com/aditya2592/alexa_copilot/blob/master/alexa_custom_skill/speech_assets/utterances.txt). Utterances are simply the things a pilot can say to Alexa Copilot in order to control various things on the aircraft. If the utterances are significantly different from each other then the Intent also has to be made different. Thus `AutoStartIntent` needs to be a separate intent and can't be included in `EngineIntent`
  8. Save the Intent model.
 
 ### 4b - Handling Alexa Requests
-In order to handle requests, we will be building [flask-ask](https://github.com/johnwheeler/flask-ask/) based app. For the purpose of testing we will be hosting it locally using [ngrok] (https://ngrok.com/) and then provide the URL to Amazon. A [video tutorial] (https://www.youtube.com/watch?v=cXL8FDUag-s) by the creator of flask-ask can be found here.
+In order to handle requests, we will be building [flask-ask](https://github.com/johnwheeler/flask-ask/) based app. For the purpose of testing we will be hosting it locally using [ngrok](https://ngrok.com/) and then provide the URL to Amazon. A [video tutorial](https://www.youtube.com/watch?v=cXL8FDUag-s) by the creator of flask-ask can be found here.
+
  1. Download and unzip ngrok. Start the server by executing `./ngrok http 5000`. This will open a screen similar to below : 
+
+ ![image](./images/ngrok_terminal.png) 
+ 
+ 2. Copy the `https` URL and go to the **Configuration** section on the Alexa Skill Develop page on Amazon
+ 3. Under Endpoint, select HTTPS and paste the `ngrok` URL
+ 4. Go to the SSL section and select the second options below :
+ 
+ ![image](./images/ssl_sel.png)
  
