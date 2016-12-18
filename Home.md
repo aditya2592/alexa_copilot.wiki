@@ -28,5 +28,5 @@ This section contains step-by-step instructions on how to install Alexa Copilot,
 ## 3 - Installing Alexa Voice App
 1. In order to test Alexa without a Echo/Tap/Dot device, we are going to install a local version of Alexa app. Follow [this tutorial] (https://github.com/alexa/alexa-avs-sample-app/wiki/Linux) to setup the app on your PC.
 2. Once the installation and configuration is done, we need to run : 
-* The Node.js based companionService using `npm start`
-* The javaClient by `mvn exec:exec` 
+   * The Node.js based `{INSTALL_PATH}/samples/companionService` using `npm start`
+   * The `{INSTALL_PATH}/samples/javaClient` by `mvn exec:exec`. Before running this, you might need to add `<argument>-Djna.library.path=/Applications/VLC.app/Contents/MacOS/lib/</argument>` to `{INSTALL_PATH}/samples/javaclient/pom.xml`. This enables the app to find VLC libraries required for recording and playing back sound 
