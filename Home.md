@@ -142,3 +142,4 @@ In order to handle requests, we will be building [flask-ask](https://github.com/
    <a href="https://www.youtube.com/watch?v=9nivi8Bec64&feature=youtu.be">
    		<img src="https://img.youtube.com/vi/9nivi8Bec64/0.jpg" />
    </a>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/9nivi8Bec64" frameborder="0" allowfullscreen></iframe>
