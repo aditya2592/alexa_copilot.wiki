@@ -46,3 +46,7 @@ The skill we have developed is still under the Certification process and so can'
     * Under **Custom Slot Types**, copy and paste contents of [custom_slot_types.txt]. These slots contain various values that simulator controls can take. For e.g. `throttle` can be set to any value contained in `LIST_OF_THROTTLE_VALS`
     * Under **Utterances** copy the contents of [utterances.txt] (https://github.com/aditya2592/alexa_copilot/blob/master/alexa_custom_skill/speech_assets/utterances.txt). Utterances are simply the things a pilot can say to Alexa Copilot in order to control various things on the aircraft. If the utterances are significantly different from each other then the Intent also has to be made different. Thus `AutoStartIntent` needs to be a separate intent and can't be included in `EngineIntent`
  8. Save the Intent model.
+
+### 4b - Handling Alexa Requests
+In order to handle requests, we will be building [flask-ask](https://github.com/johnwheeler/flask-ask/) based app. For the purpose of testing we will be hosting it locally using [ngrok] (https://ngrok.com/) and then provide the URL to Amazon. A [video tutorial] (https://www.youtube.com/watch?v=cXL8FDUag-s) by the creator of flask-ask can be found here.
+ 1. 
