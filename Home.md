@@ -66,15 +66,15 @@ We try to map controls on the pilot's control panel to Intents. Example of `Engi
       "slots": [ 
         {
           "name": "THROTTLE",
-          "type": "LIST\_OF\_THROTTLE_VALS"
+          "type": "LIST_OF _THROTTLE_VALS"
         },
         {
           "name": "MIXTURE",
-          "type": "LIST\_OF\_MIXTURE\_VALS"
+          "type": "LIST_OF_MIXTURE_VALS"
         },
         {
           "name": "PRIME",
-          "type": "LIST\_OF\_PRIME\_VALS"
+          "type": "LIST_OF_PRIME_VALS"
         }
       ]
 },
@@ -130,4 +130,15 @@ In order to handle requests, we will be building [flask-ask](https://github.com/
     }
     ```
     As we can see from the `request` object, Alexa is able to resolve the utterance into `THROTTLE` type of `EngineIntent` schema with a `value` of 10.
- 
+    
+# Running Alexa Copilot
+1. Start **HiveMQ** on your local machine
+2. Start **javaClient** and **companionService** from the Alexa Voice app configured in **Section 3**
+3. Start the **ngrok** server to tunnel HTTP requests from Alexa
+4. Start **FlightGear** using the `runme_fg` script
+5. Start the **Telnet Copilot**
+6. Press the Listen button on the **javaClient** GUI and talk to Alexa as done in this demo video : 
+
+   <a href="https://www.youtube.com/watch?v=9nivi8Bec64&feature=youtu.be">
+   		<img src="https://img.youtube.com/vi/9nivi8Bec64/0.jpg" />
+   </a>
