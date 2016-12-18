@@ -140,5 +140,5 @@ In order to handle requests, we will be building [flask-ask](https://github.com/
 6. Press the Listen button on the **javaClient** GUI and talk to Alexa as done in this demo video : 
 
    <a width="100%" href="https://www.youtube.com/watch?v=9nivi8Bec64&feature=youtu.be">
-       <img src="https://img.youtube.com/vi/9nivi8Bec64/0.jpg" />
+       <img width="100%" src="https://img.youtube.com/vi/9nivi8Bec64/0.jpg" />
    </a>
