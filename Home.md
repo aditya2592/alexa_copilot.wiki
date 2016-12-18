@@ -85,6 +85,9 @@ EngineIntent throttle the engine to {THROTTLE} percent
 EngineIntent push the mixture to {MIXTURE} percent
 EngineIntent prime the engine {PRIME} times
 </pre>
+After all the flight controls are mapped to intents, the VUI diagram would be something similar to below :
+
+[[images/VUI_copilot.png]]
 
 ### 4b - Handling Alexa Requests
 In order to handle requests, we will be building [flask-ask](https://github.com/johnwheeler/flask-ask/) based app. For the purpose of testing we will be hosting it locally using [ngrok](https://ngrok.com/) and then provide the URL to Amazon. A [video tutorial](https://www.youtube.com/watch?v=cXL8FDUag-s) by the creator of flask-ask can be found here.
