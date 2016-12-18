@@ -33,7 +33,8 @@ In order to test Alexa without a Echo/Tap/Dot device, we are going to install a 
     * The `{INSTALL_PATH}/samples/javaClient` by `mvn exec:exec`. Before running this, you might need to add `<argument>-Djna.library.path=/Applications/VLC.app/Contents/MacOS/lib/</argument>` to `{INSTALL_PATH}/samples/javaclient/pom.xml`. This enables the app to find VLC libraries required for recording and playing back sound 
 
 ## 4 - Setting up the Custom Alexa Skill
-The skill we have developed is still under the Certification process and so can't be used directly. This section will tell you how to install our custom Alexa Skill on your Amazon account so that you can edit and test it. The Amazon Webpage gives more information about [Custom Kills](https://developer.amazon.com/public/solutions/alexa/alexa-skills-kit/overviews/understanding-custom-skills).
+The skill we have developed is still under the Certification process and so can't be used directly. This section will tell you how to install our custom Alexa Skill on your Amazon account so that you can edit and test it. The Amazon Webpage gives more information about [Understanding Custom Kills](https://developer.amazon.com/public/solutions/alexa/alexa-skills-kit/overviews/understanding-custom-skills).
+### 4a - Building Intent Model on Amazon
  1. Go to the [Alexa Section](https://developer.amazon.com/edw/home.html#/) in the developer portal.
  2. From the developer portal console page, click Apps & Services, then Alexa.
  3. In the Alexa Skills Kit box, click Get Started. This displays a list of your existing Alexa skills.
@@ -44,3 +45,4 @@ The skill we have developed is still under the Certification process and so can'
     * Under **Intent Schema**, copy and paste the contents of [intent_schema.json] (https://github.com/aditya2592/alexa_copilot/blob/master/alexa_custom_skill/speech_assets/intent_schema.json) file. We have designed the schema by trying to map various control options in the simulator to Intents in Alexa. For e.g. `EngineIntent` will consist of actions related to engines. 
     * Under **Custom Slot Types**, copy and paste contents of [custom_slot_types.txt]. These slots contain various values that simulator controls can take. For e.g. `throttle` can be set to any value contained in `LIST_OF_THROTTLE_VALS`
     * Under **Utterances** copy the contents of [utterances.txt] (https://github.com/aditya2592/alexa_copilot/blob/master/alexa_custom_skill/speech_assets/utterances.txt). Utterances are simply the things a pilot can say to Alexa Copilot in order to control various things on the aircraft. If the utterances are significantly different from each other then the Intent also has to be made different. Thus `AutoStartIntent` needs to be a separate intent and can't be included in `EngineIntent`
+ 8. Save the Intent model.
