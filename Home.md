@@ -4,7 +4,8 @@ Alexa Copilot is a voice controlled copilot for [FlightGear](http://flightgear.o
 * A [custom Alexa Skill Set](https://developer.amazon.com/public/solutions/alexa/alexa-skills-kit/overviews/understanding-custom-skills) to handle voice commands and map them to intents
 * A [flask-ask](https://github.com/johnwheeler/flask-ask/) based to app to handle Alexa requests
 * A [Telnet based Copilot](http://wiki.flightgear.org/Telnet_usage) that issues commands to FlightGear based on Alexa requests
-* A [HiveMQ](http://www.hivemq.com) based MQTT server for communication between flask-ask app and Telnet Copilot  
+* A [HiveMQ](http://www.hivemq.com) based MQTT server for communication between flask-ask app and Telnet Copilot
+
 
 # Setup Instructions
 This section contains step-by-step instructions on how to install Alexa Copilot, to test its features and set up the required things for development. The instructions for Mac OS X but all tools/libraries used are Linux compatible
@@ -25,6 +26,9 @@ This section contains step-by-step instructions on how to install Alexa Copilot,
 ## 2 - Installing MQTT
 1. We are going to setup a local MQTT server using **HiveMQ**. Signup to download a trial version of HiveMQ for the purpose of development from this [page](http://www.hivemq.com/try-out/) and download HiveMQ
 2. Once downloaded go to the `bin` directory and start the server by executing `./run.sh`
+ 
+ [[images/hive.png]]  
+
 3. Leave the server running as long as you plan on using Alexa Copilot
 4. Install [Paho MQTT Python](https://eclipse.org/paho/clients/python/) client which will allow use to communicate using MQTT protocol. Use `pip install paho-mqtt`.
 
@@ -34,7 +38,9 @@ In order to test Alexa without a Echo/Tap/Dot device, we are going to install a 
  1. Follow [this tutorial](https://github.com/alexa/alexa-avs-sample-app/wiki/Linux) to setup the app on your PC.
  2. Once the installation and configuration is done, we need to run : 
     * The Node.js based `{INSTALL_PATH}/samples/companionService` using `npm start`
-    * The `{INSTALL_PATH}/samples/javaClient` by `mvn exec:exec`. Before running this, you might need to add `<argument>-Djna.library.path=/Applications/VLC.app/Contents/MacOS/lib/</argument>` to `{INSTALL_PATH}/samples/javaclient/pom.xml`. This enables the app to find VLC libraries required for recording and playing back sound 
+    * The `{INSTALL_PATH}/samples/javaClient` by `mvn exec:exec`. Before running this, you might need to add `<argument>-Djna.library.path=/Applications/VLC.app/Contents/MacOS/lib/</argument>` to `{INSTALL_PATH}/samples/javaclient/pom.xml`. This enables the app to find VLC libraries required for recording and playing back sound
+
+ [[images/avs.png]] 
 
 ## 4 - Setting up the Custom Alexa Skill
 The skill we have developed is still under the Certification process and so can't be used directly. This section will tell you how to install our custom Alexa Skill on your Amazon account so that you can edit and test it. The Amazon Webpage gives more information about [Understanding Custom Kills](https://developer.amazon.com/public/solutions/alexa/alexa-skills-kit/overviews/understanding-custom-skills).
@@ -60,7 +66,14 @@ In order to handle requests, we will be building [flask-ask](https://github.com/
  
  2. Copy the `https` URL and go to the **Configuration** section on the Alexa Skill Develop page on Amazon
  3. Under Endpoint, select HTTPS and paste the `ngrok` URL
- 4. Go to the SSL section and select the second options below :
+ 4. Go to the SSL section and select the second options as below :
  
  [[images/ssl_sel.png]]
+    
+    Now the custom skill is correctly configured to reroute Alexa requests to our local computer
+ 5. Keep the server running to prevent the HTTP URL from changing. Under the free version of `ngrok`, the URL changes everytime it is re-launched
+ 6. Go to a new terminal and in the [alexa\_custom\_skill](https://github.com/aditya2592/alexa_copilot/tree/master/alexa_custom_skill) directory execute the skill by `python alexa_copilot_skill.py`. The skill handler is designed to :
+  
+	* Receive requests coming from Alexa through the HTTP server and send back responses. You can test this by going to **Test** section on the Amazon Skill Developer page. Enter one of the utterances such as `throttle the engine to ten percent` and output will be like below :
+	  [[images/skill_test/png]] 
  
