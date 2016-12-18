@@ -39,3 +39,7 @@ The skill we have developed is still under the Certification process and so can'
  3. In the Alexa Skills Kit box, click Get Started. This displays a list of your existing Alexa skills.
  4. Click the Add a New Skill button.
  5. Select the Language you want to add from the drop-down list. You can add additional languages after completing the initial configuration. For the Skill Type, select Custom Interaction Model.
+ 6. Enter the Name and Invocation Name.
+ 7. In the Interaction model : 
+    * Under Intent Schema, copy and paste the contents of [intent_schema.json] (https://github.com/aditya2592/alexa_copilot/blob/master/alexa_custom_skill/speech_assets/intent_schema.json) file. We have designed the schema by trying to map various control options in the simulator to Intents in Alexa. For e.g. `EngineIntent` will consist of actions related to engines.
+    * Under Custom Slot Types, copy and paste contents of [custom_slot_types.txt]. These slots contain various values that simulator controls can take. For e.g. `throttle` can be set to any value contained in `LIST_OF_THROTTLE_VALS`
